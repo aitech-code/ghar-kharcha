@@ -1,0 +1,34 @@
+:root { color-scheme: light; }
+body { margin: 0; background: #dfe6e9; -webkit-text-size-adjust: 100%; }
+a { color: #1b2a33; }
+a:hover { color: #a8321c; }
+button { font-family: inherit; color: inherit; line-height: inherit; cursor: pointer; }
+input { font-family: inherit; color: #1b2a33; }
+:focus-visible { outline: 3px solid #2f6d94; outline-offset: 2px; }
+input[type='range'] { accent-color: #a8321c; }
+input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
+input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.app { max-width: 460px; margin: 0 auto; min-height: 100dvh; background: #ffffff; }
+.screen { width: 100%; min-height: 100dvh; font-family: 'Bricolage Grotesque', 'Noto Nastaliq Urdu', sans-serif; }
+
+@media (min-width: 700px) {
+  .app { box-shadow: 0 0 0 1px #c4d0d5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+.top-bar { padding: 8px 24px 0; display: flex; justify-content: space-between; align-items: center; height: 48px; flex-shrink: 0; }
+.top-bar a { width: 44px; height: 44px; margin-inline-start: -12px; display: flex; align-items: center; justify-content: center; }
+.top-bar button { min-height: 44px; min-width: 60px; border: 0; background: transparent; font-size: 17px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
+
+.bottom-nav { margin-top: auto; position: sticky; bottom: 0; z-index: 2; border-top: 1.5px solid #d5dee1; background: #ffffff; padding: 4px 8px calc(8px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); flex-shrink: 0; }
+.bottom-nav a { min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: #50626b; }
+.bottom-nav a[aria-current] { color: #a8321c; }
+.bottom-nav span { font-size: 14px; font-weight: 500; }
+.bottom-nav a[aria-current] span { font-weight: 700; }
+
+/* Small phones: the pages are drawn for 390 px, so scale them to fit instead of cutting the edge. */
+@media (max-width: 389px) { .app { zoom: 0.92; } .app, .screen { min-height: calc(100dvh / 0.92); } }
+@media (max-width: 349px) { .app { zoom: 0.82; } .app, .screen { min-height: calc(100dvh / 0.82); } }
